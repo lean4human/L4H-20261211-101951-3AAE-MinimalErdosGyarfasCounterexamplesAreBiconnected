@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-101951-3AAE-MinimalErdosGyarfasCounterexamplesAreBiconnected",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a nonempty finite simple undirected graph. Call such a graph an Erdős–Gyárfás counterexample if every vertex has degree at least three and it contains no simple cycle of length $2^k$ for any integer $k \\ge 2$.\n\nSuppose that $G$ is a counterexample and is lexicographically minimal among all counterexamples. Thus for every counterexample $H$,\n$$\n|V(G)| < |V(H)| \\quad \\text{or} \\quad\n\\bigl(|V(G)| = |V(H)| \\text{ and } |E(G)| \\le |E(H)|\\bigr).\n$$\n\nMust $G$ be biconnected? Equivalently, must $G$ be connected and must the graph induced on $V(G) \\setminus \\{v\\}$ be connected for every vertex $v \\in V(G)$?",
+          "title": "Are minimal Erdős–Gyárfás counterexamples biconnected?",
+          "value": "An affirmative answer would rule out the cut vertex allowed by the authors’ structure theorem and restrict the search for a smallest counterexample to graphs that remain connected after any single vertex deletion."
+        },
+        "zh": {
+          "statement": "设 $G$ 为非空有限无向简单图。若这样的图中每个顶点的度至少为三，且对任意整数 $k \\ge 2$ 都没有长度为 $2^k$ 的简单圈，则称该图为 Erdős–Gyárfás 猜想的反例。\n\n设 $G$ 是反例，并且在所有反例中字典序最小。也就是说，对每个反例 $H$，都有\n$$\n|V(G)| < |V(H)| \\quad \\text{或} \\quad\n\\bigl(|V(G)| = |V(H)| \\text{ 且 } |E(G)| \\le |E(H)|\\bigr).\n$$\n\n$G$ 是否必为点双连通图？等价地，$G$ 是否连通，并且对每个顶点 $v \\in V(G)$，由 $V(G) \\setminus \\{v\\}$ 导出的子图是否也连通？",
+          "title": "Erdős–Gyárfás 猜想的最小反例是否都是点双连通图？",
+          "value": "肯定的答案将排除作者的结构定理所允许的割点情形，使最小反例的搜索可限于删去任意一个顶点后仍连通的图。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Guillaume Ducoffe",
+          "Bogdan Dumitru"
+        ],
+        "locator": "Section Six, page twelve, the general clause in the sentence beginning “On a different note”.",
+        "path": "README.md",
+        "prior_credit": "Guillaume Ducoffe and Bogdan Dumitru posed the general biconnectivity conjecture. Their Theorem Two dot Three describes the possible cut vertex and their Corollary Two dot Four proves the even-order case.",
+        "revision": "37bf7c04f9e32ac6068e9fa532e672a0519cd8ae",
+        "sha256": "98c6347ccfe1784599a72a59b3d571ba3181d43de2cd10c3318205c0a8096a0c"
+      },
+      "state": "preparing",
+      "target_digest": "1d2fe047582be7b4327364773d5ddc27d3cedd563921a0e7fcbc37e61a762736"
+    }
+  }
 }
