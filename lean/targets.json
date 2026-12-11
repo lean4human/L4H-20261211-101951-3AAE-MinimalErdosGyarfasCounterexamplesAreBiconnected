@@ -24,6 +24,30 @@
           "value": "肯定的答案将排除作者的结构定理所允许的割点情形，使最小反例的搜索可限于删去任意一个顶点后仍连通的图。"
         }
       },
+      "review": {
+        "boundary_cases": "Nonemptiness excludes an empty graph. Simple cycles cannot have lengths one or two. Equal counts remain valid ties. A candidate has at least four vertices.",
+        "correspondence": {
+          "conclusion": "The candidate is connected, and the induced graph left after deleting any one vertex is also connected.",
+          "correspondence": "The local counterexample predicate, the unrestricted competitor binder, the two cases of the size comparison and the two connectivity conjuncts implement the general clause.",
+          "definitions": "Section One supplies the graph and counterexample definitions and lexicographic minimality. Section Two specifies induced subgraphs and relates biconnectivity to the absence of cut vertices in connected graphs.",
+          "hypotheses": "The candidate is a nonempty finite simple undirected graph with degree at least three at each vertex and no simple cycle of power-of-two length. Its vertex and edge counts are lexicographically minimal among all counterexamples.",
+          "reviewer": "site-review-U2X3YKEGjYUV1NZUS_UL3VI94GUjTo38My-Em6YYTP0",
+          "scope": "The general clause uses all counterexamples as competitors and asks about vertex deletion. The cubic and bipartite clauses have class-relative minima.",
+          "source_statement": "The general clause of the conjecture in Section Six of Ducoffe and Dumitru asserts that any minimal counterexample is biconnected."
+        },
+        "dependencies": "The target imports Mathlib graph definitions. Corollary Two dot Two and Theorem Two dot Three provide structural context, and Corollary Two dot Four resolves the even-order case.",
+        "domains": "The inputs and competitors range over finite vertex types with simple adjacency. Every finite graph admits such a labeling and the required decidability instances.",
+        "evidence": {
+          "audit_sha256": "f7d65268a5b201d279d044d8dd6bc7709de2f18e8802fc9f813a32020b385ad8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "19a483ebd0c6c1bdb829171fe957b34be52e632d68c98793bbc957c3fa4bd87b"
+        },
+        "nonvacuity": "The structural conclusion is conditional. If any finite counterexample exists, minimizing two natural-number counts yields a candidate. The original Erdős–Gyárfás conjecture would make the implication vacuous.",
+        "preparer": "site-publication-37bf7c04f9e32ac6068e9fa532e672a0519cd8ae",
+        "reviewer": "site-review-U2X3YKEGjYUV1NZUS_UL3VI94GUjTo38My-Em6YYTP0",
+        "source_sha256": "98c6347ccfe1784599a72a59b3d571ba3181d43de2cd10c3318205c0a8096a0c",
+        "target_digest": "1d2fe047582be7b4327364773d5ddc27d3cedd563921a0e7fcbc37e61a762736"
+      },
       "source": {
         "authors": [
           "Guillaume Ducoffe",
@@ -35,7 +59,7 @@
         "revision": "37bf7c04f9e32ac6068e9fa532e672a0519cd8ae",
         "sha256": "98c6347ccfe1784599a72a59b3d571ba3181d43de2cd10c3318205c0a8096a0c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1d2fe047582be7b4327364773d5ddc27d3cedd563921a0e7fcbc37e61a762736"
     }
   }
