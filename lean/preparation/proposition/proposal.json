@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a nonempty finite simple undirected graph.",
+      "id": "finite-simple-undirected-domain",
+      "lean_fragment": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V)\n    [DecidableRel G.Adj],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a nonempty finite simple undirected graph",
+      "id": "nonempty-counterexample",
+      "lean_fragment": "Nonempty V ∧ (∀ v : V, 3 ≤ G.degree v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every vertex has degree at least three",
+      "id": "minimum-degree",
+      "lean_fragment": "(∀ v : V, 3 ≤ G.degree v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "it contains no simple cycle of length $2^k$ for any integer $k \\ge 2$",
+      "id": "exclusion-of-power-of-two-cycles",
+      "lean_fragment": "¬ (∃ v : V, ∃ c : G.Walk v v,\n        c.IsCycle ∧ ∃ k : ℕ, 2 ≤ k ∧ c.length = 2 ^ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose that $G$ is a counterexample",
+      "id": "candidate-counterexample-hypothesis",
+      "lean_fragment": "isCounterexample V G →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is lexicographically minimal among all counterexamples. Thus for every counterexample $H$,\n$$\n|V(G)| < |V(H)| \\quad \\text{or} \\quad\n\\bigl(|V(G)| = |V(H)| \\text{ and } |E(G)| \\le |E(H)|\\bigr).\n$$",
+      "id": "global-lexicographic-minimum",
+      "lean_fragment": "∀ (W : Type) [Fintype W] [DecidableEq W] (H : SimpleGraph W)\n        [DecidableRel H.Adj], isCounterexample W H →\n          (Fintype.card V < Fintype.card W ∨\n            (Fintype.card V = Fintype.card W ∧ G.edgeFinset.card ≤ H.edgeFinset.card))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $G$ be biconnected? Equivalently, must $G$ be connected and must the graph induced on $V(G) \\setminus \\{v\\}$ be connected for every vertex $v \\in V(G)$?",
+      "id": "vertex-biconnected-conclusion",
+      "lean_fragment": "G.Connected ∧ ∀ v : V, (G.induce {u : V | u ≠ v}).Connected",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-37bf7c04f9e32ac6068e9fa532e672a0519cd8ae",
+  "reading": {
+    "en": {
+      "contribution": "This registration formalizes the general clause of the authors’ conjecture. It specifies the order of comparison among all counterexamples and states the connectedness of the original graph and of every subgraph obtained by deleting one vertex.",
+      "credit": "Guillaume Ducoffe and Bogdan Dumitru posed the conjecture in the general clause of the sixth section. Their connectivity theorem describes the possible cut vertex, and their following corollary establishes biconnectivity for even order. Erdős and Gyárfás are credited for the motivating conjecture on cycles whose lengths are powers of two.",
+      "motivation": "The authors seek structural restrictions that narrow the search for a smallest Erdős–Gyárfás counterexample. If every globally minimal counterexample stays connected after any one vertex is deleted, the search can omit graphs with a cut vertex.",
+      "statement": "Let $G$ be a nonempty finite simple undirected graph. Call such a graph an Erdős–Gyárfás counterexample if every vertex has degree at least three and it contains no simple cycle of length $2^k$ for any integer $k \\ge 2$.\n\nSuppose that $G$ is a counterexample and is lexicographically minimal among all counterexamples. Thus for every counterexample $H$,\n$$\n|V(G)| < |V(H)| \\quad \\text{or} \\quad\n\\bigl(|V(G)| = |V(H)| \\text{ and } |E(G)| \\le |E(H)|\\bigr).\n$$\n\nMust $G$ be biconnected? Equivalently, must $G$ be connected and must the graph induced on $V(G) \\setminus \\{v\\}$ be connected for every vertex $v \\in V(G)$?",
+      "title": "Are minimal Erdős–Gyárfás counterexamples biconnected?"
+    },
+    "zh": {
+      "contribution": "本题将原文中关于一般图的分句形式化。它明确要求在所有反例中先比较顶点数，再在同阶时比较边数，并要求原图和逐一删去顶点后的诱导子图均连通。",
+      "credit": "Guillaume Ducoffe 与 Bogdan Dumitru 在第六节的一般图分句中提出本猜想。他们此前的连通性定理描述了唯一可能的割点，随后的推论证明了偶数阶情形。作为背景的二的幂次长度圈猜想由 Erdős 与 Gyárfás 提出。",
+      "motivation": "作者希望通过限制最小反例的结构来缩小搜索范围。若全局最小的 Erdős–Gyárfás 猜想反例在删去任意一个顶点后都仍然连通，搜索就可以排除有割点的图。",
+      "statement": "设 $G$ 为非空有限无向简单图。若这样的图中每个顶点的度至少为三，且对任意整数 $k \\ge 2$ 都没有长度为 $2^k$ 的简单圈，则称该图为 Erdős–Gyárfás 猜想的反例。\n\n设 $G$ 是反例，并且在所有反例中字典序最小。也就是说，对每个反例 $H$，都有\n$$\n|V(G)| < |V(H)| \\quad \\text{或} \\quad\n\\bigl(|V(G)| = |V(H)| \\text{ 且 } |E(G)| \\le |E(H)|\\bigr).\n$$\n\n$G$ 是否必为点双连通图？等价地，$G$ 是否连通，并且对每个顶点 $v \\in V(G)$，由 $V(G) \\setminus \\{v\\}$ 导出的子图是否也连通？",
+      "title": "Erdős–Gyárfás 猜想的最小反例是否都是点双连通图？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-101951-3AAE-MinimalErdosGyarfasCounterexamplesAreBiconnected",
+  "review_scope": {
+    "boundary_cases": "Nonemptiness excludes an empty graph. Simple cycles cannot have lengths one or two. Equal counts remain valid ties. A candidate has at least four vertices.",
+    "correspondence": {
+      "conclusion": "The candidate is connected, and the induced graph left after deleting any one vertex is also connected.",
+      "correspondence": "The local counterexample predicate, the unrestricted competitor binder, the two cases of the size comparison and the two connectivity conjuncts implement the general clause.",
+      "definitions": "Section One supplies the graph and counterexample definitions and lexicographic minimality. Section Two specifies induced subgraphs and relates biconnectivity to the absence of cut vertices in connected graphs.",
+      "hypotheses": "The candidate is a nonempty finite simple undirected graph with degree at least three at each vertex and no simple cycle of power-of-two length. Its vertex and edge counts are lexicographically minimal among all counterexamples.",
+      "reviewer": "site-review-U2X3YKEGjYUV1NZUS_UL3VI94GUjTo38My-Em6YYTP0",
+      "scope": "The general clause uses all counterexamples as competitors and asks about vertex deletion. The cubic and bipartite clauses have class-relative minima.",
+      "source_statement": "The general clause of the conjecture in Section Six of Ducoffe and Dumitru asserts that any minimal counterexample is biconnected."
+    },
+    "dependencies": "The target imports Mathlib graph definitions. Corollary Two dot Two and Theorem Two dot Three provide structural context, and Corollary Two dot Four resolves the even-order case.",
+    "domains": "The inputs and competitors range over finite vertex types with simple adjacency. Every finite graph admits such a labeling and the required decidability instances.",
+    "nonvacuity": "The structural conclusion is conditional. If any finite counterexample exists, minimizing two natural-number counts yields a candidate. The original Erdős–Gyárfás conjecture would make the implication vacuous.",
+    "preparer": "site-publication-37bf7c04f9e32ac6068e9fa532e672a0519cd8ae",
+    "reviewer": "site-review-U2X3YKEGjYUV1NZUS_UL3VI94GUjTo38My-Em6YYTP0",
+    "source_sha256": "98c6347ccfe1784599a72a59b3d571ba3181d43de2cd10c3318205c0a8096a0c",
+    "target_digest": "1d2fe047582be7b4327364773d5ddc27d3cedd563921a0e7fcbc37e61a762736"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Guillaume Ducoffe",
+      "Bogdan Dumitru"
+    ],
+    "locator": "Section Six, page twelve, the general clause in the sentence beginning “On a different note”.",
+    "path": "README.md",
+    "prior_credit": "Guillaume Ducoffe and Bogdan Dumitru posed the general biconnectivity conjecture. Their Theorem Two dot Three describes the possible cut vertex and their Corollary Two dot Four proves the even-order case.",
+    "revision": "37bf7c04f9e32ac6068e9fa532e672a0519cd8ae",
+    "sha256": "98c6347ccfe1784599a72a59b3d571ba3181d43de2cd10c3318205c0a8096a0c"
+  },
+  "source_digest": "98c6347ccfe1784599a72a59b3d571ba3181d43de2cd10c3318205c0a8096a0c",
+  "sources": {
+    "README.md": {
+      "sha256": "98c6347ccfe1784599a72a59b3d571ba3181d43de2cd10c3318205c0a8096a0c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let isCounterexample (V : Type) [Fintype V] (G : SimpleGraph V)\n      [DecidableRel G.Adj] : Prop :=\n    Nonempty V ∧ (∀ v : V, 3 ≤ G.degree v) ∧\n      ¬ (∃ v : V, ∃ c : G.Walk v v,\n        c.IsCycle ∧ ∃ k : ℕ, 2 ≤ k ∧ c.length = 2 ^ k)\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V)\n    [DecidableRel G.Adj],\n    isCounterexample V G →\n      (∀ (W : Type) [Fintype W] [DecidableEq W] (H : SimpleGraph W)\n        [DecidableRel H.Adj], isCounterexample W H →\n          (Fintype.card V < Fintype.card W ∨\n            (Fintype.card V = Fintype.card W ∧ G.edgeFinset.card ≤ H.edgeFinset.card))) →\n      G.Connected ∧ ∀ v : V, (G.induce {u : V | u ≠ v}).Connected\n",
+    "state": "preparing",
+    "target_digest": "1d2fe047582be7b4327364773d5ddc27d3cedd563921a0e7fcbc37e61a762736"
+  },
+  "target_id": "proposition"
+}

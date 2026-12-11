@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Finite vertex sets can be relabeled onto types in the indicated universe without changing counts, cycles or connectivity.",
+      "clause": "finite-simple-undirected-domain",
+      "conclusion": "The graph selected by the universal binder is the same graph whose connectedness is tested in the conclusion.",
+      "definitions": "A simple graph has symmetric, irreflexive adjacency, which models undirected edges without loops or multiple edges.",
+      "dependencies": "The decidable adjacency and equality instances are available classically and permit counting on finite graphs.",
+      "hypotheses": "The finite type instance supplies finite vertices, and the counterexample predicate requires a vertex.",
+      "nonvacuity": "Applying the final implication requires the graph to satisfy the additional minimal counterexample hypotheses.",
+      "quantifiers": "The target ranges universally over finite vertex types and over every simple graph on each such type.",
+      "scope_and_credit": "The graph convention comes from the opening of Section One in the paper by Ducoffe and Dumitru.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the empty type the universal degree condition would hold and no cycle would exist, so the explicit nonemptiness guard is essential.",
+      "clause": "nonempty-counterexample",
+      "conclusion": "The implication concerns graphs meeting these conditions together with global minimality.",
+      "definitions": "Nonemptiness asserts the presence of a vertex and gives meaning to the minimum vertex degree.",
+      "dependencies": "The comparison with other graphs reuses the same local counterexample predicate.",
+      "hypotheses": "The counterexample hypothesis combines existence of a vertex with the degree bound at every vertex.",
+      "nonvacuity": "The guard excludes the empty graph and leaves the existence of any counterexample open.",
+      "quantifiers": "The shared predicate checks nonemptiness for the candidate and for each comparison graph.",
+      "scope_and_credit": "This guard makes the original authors’ minimum-degree convention explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A nonempty simple graph satisfying the bound has at least four vertices since a vertex and its three neighbors are distinct.",
+      "clause": "minimum-degree",
+      "conclusion": "The deletion conclusion requires connectedness and places no degree bound on the remaining vertices.",
+      "definitions": "Degree counts neighbors, as specified in the paper’s finite simple graph notation.",
+      "dependencies": "The bound uses Mathlib degree on the same graph, with decidable adjacency for finite neighbor counts.",
+      "hypotheses": "The inclusive lower bound accepts vertices of degree exactly three and vertices of greater degree.",
+      "nonvacuity": "The lower bound alone has finite models. A counterexample must also exclude every power-of-two cycle.",
+      "quantifiers": "The lower bound is imposed at every vertex of each candidate counterexample and each competitor.",
+      "scope_and_credit": "Ducoffe and Dumitru use the degree threshold of the motivating Erdős–Gyárfás conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A simple undirected graph cannot have a simple cycle of length one or two. The first relevant length is four.",
+      "clause": "exclusion-of-power-of-two-cycles",
+      "conclusion": "The absence of every simple cycle of power-of-two length is an antecedent to the connectivity claim.",
+      "definitions": "The simple-cycle predicate on closed walks selects simple cycles, and walk length counts their edges.",
+      "dependencies": "The cycle and length representations are the Mathlib definitions for simple graph walks.",
+      "hypotheses": "Natural exponents at least two cover precisely the integers at least two described in the frozen manuscript.",
+      "nonvacuity": "The condition admits cycles of non-power-of-two length, including triangles of length three.",
+      "quantifiers": "Negating existence of a starting vertex, a simple closed cycle and a permitted exponent excludes all such data.",
+      "scope_and_credit": "The exclusion agrees with the counterexample definition in Section One of the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A graph with a forbidden cycle is outside the implication’s hypotheses.",
+      "clause": "candidate-counterexample-hypothesis",
+      "conclusion": "The implication supplies the desired connectivity when both counterexample status and global minimality hold.",
+      "definitions": "The predicate packs nonemptiness, the degree lower bound and absence of simple power-of-two cycles.",
+      "dependencies": "The same counterexample predicate is applied to the candidate and to each competitor.",
+      "hypotheses": "The antecedent requires the candidate itself to satisfy the predicate before comparing it with competitors.",
+      "nonvacuity": "The original cycle conjecture would imply that the structural conclusion holds vacuously.",
+      "quantifiers": "The implication applies to every finite simple graph satisfying the predicate.",
+      "scope_and_credit": "The direction of the implication matches the original authors’ general clause on page twelve.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The edge inequality admits the candidate itself and all exact ties. A larger order loses regardless of edge count.",
+      "clause": "global-lexicographic-minimum",
+      "conclusion": "The global minimum condition precedes the connectivity claim, which covers every minimizing graph.",
+      "definitions": "The first coordinate counts vertices and the second counts undirected edges in the finite edge set.",
+      "dependencies": "Finite vertex and edge cardinalities determine the comparison without a graph enumeration or an upstream theorem.",
+      "hypotheses": "The candidate order is strictly smaller, or the orders agree and the candidate edge count is no larger.",
+      "nonvacuity": "If a finite counterexample exists, choosing the least vertex count and then the least edge count gives a minimum.",
+      "quantifiers": "Each comparison counterexample may have its own arbitrary finite vertex type and simple adjacency.",
+      "scope_and_credit": "Section One reserves unqualified minimality for the class of all graphs. The cubic and bipartite clauses have their own classes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The graph after deletion still has at least three vertices, so small graph conventions do not affect the conclusion.",
+      "clause": "vertex-biconnected-conclusion",
+      "conclusion": "The two conjuncts express biconnectivity through whole-graph connectivity and the absence of a cut vertex.",
+      "definitions": "The induced subgraph on vertices different from the selected vertex deletes that vertex and all its incident edges.",
+      "dependencies": "The target uses Mathlib connectedness and induced subgraphs. The structural results of the paper contextualize the conjecture.",
+      "hypotheses": "The input is a globally minimal counterexample, which has at least four vertices by the degree hypothesis.",
+      "nonvacuity": "The conclusion governs a minimum if one exists. There is no existence claim for a counterexample or a cut vertex.",
+      "quantifiers": "The deletion clause ranges over every vertex of the original connected graph.",
+      "scope_and_credit": "Ducoffe and Dumitru posed the general clause and proved the even-order case. The neighboring bipartite clause concerns edge deletion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "19a483ebd0c6c1bdb829171fe957b34be52e632d68c98793bbc957c3fa4bd87b",
+  "repository": "lean4human/L4H-20261211-101951-3AAE-MinimalErdosGyarfasCounterexamplesAreBiconnected",
+  "reviewer_operation": "site-review-U2X3YKEGjYUV1NZUS_UL3VI94GUjTo38My-Em6YYTP0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement covers the entire general clause in Section Six of Ducoffe and Dumitru. Section One supplies the finite simple undirected graph setting and uses the unrestricted class for the lexicographic minimum. The degree and cycle conditions characterize counterexamples on both sides of the comparison. The conclusion expresses the cut-vertex formulation on a connected graph as in Section Two. The cubic and bipartite clauses are separate prompts with class-relative minima, and the paper’s even-order result is a special case of this general clause.",
+  "source_digest": "98c6347ccfe1784599a72a59b3d571ba3181d43de2cd10c3318205c0a8096a0c",
+  "target_id": "proposition"
+}
